@@ -17,18 +17,10 @@
   <canvas id="fireworks"></canvas>
 
   <div class="content">
-    <!-- Input area -->
-    <div class="input-container">
-      <input id="nameInput" placeholder="🎉 Couple's Names (e.g., Amit & Neha)" />
-      <input id="msgInput" placeholder="✍️ Personal Message (e.g., Wishing you...)" />
-      <button class="btn update-btn" onclick="updateContent()">
-        <i class="fas fa-sync-alt neon-icon" style="color: var(--neon-purple);"></i> Update Message
-      </button>
-    </div>
-
     <!-- Display area -->
-    <h1 id="nameDisplay">Amit & Neha's Anniversary! <i class="fas fa-heart" style="color: var(--neon-pink);"></i></h1>
-    <p id="msgDisplay">Wishing you a lifetime of love and laughter together! <i class="fas fa-glass-cheers" style="color: var(--neon-yellow);"></i></p>
+    <h1 id="gameTitle">Amit & Neha's Anniversary! <i class="fas fa-heart" style="color: var(--neon-pink);"></i></h1>
+    <p id="gameDisplay">Wishing you a lifetime of love and laughter together! <i class="fas fa-glass-cheers" style="color: var(--neon-yellow);"></i></p>
+    <div id="actionsContainer" class="btn-container"></div>
 
     <div class="btn-container">
       <button class="btn music-control" onclick="toggleMusic()">

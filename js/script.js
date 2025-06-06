@@ -29,14 +29,14 @@ function toggleMusic() {
 }
 
 function updateContent() {
-  const name = document.getElementById('nameInput').value.trim() || "Amit & Neha";
-  const msg = document.getElementById('msgInput').value.trim() || "Wishing you a lifetime of love and laughter together!";
+  // const name = document.getElementById('nameInput').value.trim() || "Amit & Neha";
+  // const msg = document.getElementById('msgInput').value.trim() || "Wishing you a lifetime of love and laughter together!";
 
-  document.getElementById('nameDisplay').innerHTML = `${name}'s Anniversary! <i class="fas fa-heart" style="color: var(--neon-pink);"></i>`;
-  document.getElementById('msgDisplay').innerHTML = `${msg} <i class="fas fa-glass-cheers" style="color: var(--neon-yellow);"></i>`;
+  // document.getElementById('nameDisplay').innerHTML = `${name}'s Anniversary! <i class="fas fa-heart" style="color: var(--neon-pink);"></i>`;
+  // document.getElementById('msgDisplay').innerHTML = `${msg} <i class="fas fa-glass-cheers" style="color: var(--neon-yellow);"></i>`;
 
-  const shareText = `🎉 Celebrate love with ${name}! 💖\n"${msg}"\nCheck out our anniversary page: ${window.location.href}`;
-  document.getElementById('whatsappShare').href = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
+  // const shareText = `🎉 Celebrate love with ${name}! 💖\n"${msg}"\nCheck out our anniversary page: ${window.location.href}`;
+  // document.getElementById('whatsappShare').href = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
   
   // Add confirmation effect
   const btn = document.querySelector('.update-btn');
@@ -47,7 +47,7 @@ function updateContent() {
 }
 
 // Set initial WhatsApp link
-updateContent();
+// updateContent();
 
 // Create floating hearts
 function createHearts() {
@@ -65,6 +65,123 @@ function createHearts() {
     heart.style.animationDelay = (Math.random() * 5) + 's';
     document.body.appendChild(heart);
   }
+}
+
+// GAME DATA AND STATE
+let currentRoomId = "entryCave";
+
+const gameData = {
+  "entryCave": {
+    id: "entryCave",
+    title: "🌌 Shimmering Grotto _EMOJI_ 🌌",
+    description: "You are in a cave lit by glowing crystals. Strange glyphs pulse on the walls. A path leads north.",
+    emojis: ["✨", "💎", "🔮"],
+    exits: { "north": "neonJungle" }
+  },
+  "neonJungle": {
+    id: "neonJungle",
+    title: "🌿 Fluorescent Jungle _EMOJI_ 🌿",
+    description: "Towering plants with glowing leaves surround you. You hear strange digital chirps. A path leads south.",
+    emojis: ["🌴", "💡", "🦋"],
+    exits: { "south": "entryCave" }
+  }
+};
+
+// Replace _EMOJI_ placeholders with actual emojis in titles
+for (const roomId in gameData) {
+  if (gameData[roomId].title) {
+    // A simple way to include emojis from the list, e.g., the first one.
+    // More complex logic could be used if specific emojis are tied to titles.
+    if (gameData[roomId].emojis && gameData[roomId].emojis.length > 0) {
+      gameData[roomId].title = gameData[roomId].title.replace("_EMOJI_", gameData[roomId].emojis[0]);
+    } else {
+      gameData[roomId].title = gameData[roomId].title.replace("_EMOJI_", ""); // Remove placeholder if no emojis
+    }
+  }
+}
+
+// GAME LOGIC FUNCTIONS
+
+function renderCurrentRoom() {
+  const room = gameData[currentRoomId];
+  if (!room) {
+    console.error("Error: Room not found - " + currentRoomId);
+    // Potentially display an error to the user in the gameDisplay
+    const gameDisplay = document.getElementById('gameDisplay');
+    if (gameDisplay) gameDisplay.textContent = "Error: Something went wrong, the current room data is missing!";
+    return;
+  }
+
+  const gameTitleEl = document.getElementById('gameTitle');
+  const gameDisplayEl = document.getElementById('gameDisplay');
+  const actionsContainerEl = document.getElementById('actionsContainer');
+
+  if (!gameTitleEl || !gameDisplayEl || !actionsContainerEl) {
+    console.error("Error: One or more game HTML elements (gameTitle, gameDisplay, actionsContainer) not found.");
+    return;
+  }
+
+  // Set title
+  gameTitleEl.textContent = room.title;
+
+  // Set description and emojis
+  // Let's switch to textContent for description part and append emojis carefully
+  gameDisplayEl.textContent = room.description;
+  if (room.emojis && room.emojis.length > 0) {
+      room.emojis.forEach(emoji => {
+          const emojiSpan = document.createElement('span');
+          emojiSpan.textContent = " " + emoji; // Add space before emoji
+          emojiSpan.style.marginLeft = '5px'; // Add some spacing for emojis if needed
+          // Potentially add neon styles to emojis if desired, e.g., emojiSpan.className = 'neon-emoji-text';
+          gameDisplayEl.appendChild(emojiSpan);
+      });
+  }
+
+
+  // Clear old actions and create new action buttons
+  actionsContainerEl.innerHTML = ''; // Clear previous buttons
+
+  if (room.exits) {
+    for (const direction in room.exits) {
+      const nextRoomId = room.exits[direction];
+      const button = document.createElement('button');
+      button.textContent = `Go ${direction.charAt(0).toUpperCase() + direction.slice(1)}`; // e.g., "Go North"
+      button.className = 'btn'; // Apply base button styling. Add more classes for specific colors if needed.
+
+      // Assign a random neon color border to the button, similar to other buttons
+      const neonColors = ['var(--neon-pink)', 'var(--neon-blue)', 'var(--neon-green)', 'var(--neon-purple)', 'var(--neon-yellow)', 'var(--neon-orange)'];
+      const randomNeonColor = neonColors[Math.floor(Math.random() * neonColors.length)];
+      button.style.borderColor = randomNeonColor;
+      button.style.boxShadow = `0 0 10px ${randomNeonColor}`;
+      button.style.color = 'white'; // Ensure text is white
+
+      button.addEventListener('click', function() { // Use a function wrapper to correctly scope nextRoomId
+        handleAction('direction', nextRoomId);
+      });
+      actionsContainerEl.appendChild(button);
+    }
+  }
+}
+
+function handleAction(type, targetId) {
+  if (type === 'direction') {
+    if (gameData[targetId]) {
+      currentRoomId = targetId;
+      renderCurrentRoom();
+    } else {
+      console.error("Error: Target room '" + targetId + "' not found for action.");
+      const gameDisplayEl = document.getElementById('gameDisplay');
+      // Append a message or change it, careful not to overwrite description fully
+      const errorMsgSpan = document.createElement('p');
+      errorMsgSpan.textContent = "You can't go that way. That path is shrouded in mystery!";
+      errorMsgSpan.style.color = 'var(--neon-yellow)'; // Style error message
+      gameDisplayEl.appendChild(document.createElement('br')); // Add a line break
+      gameDisplayEl.appendChild(errorMsgSpan);
+      // Optionally, re-render after a delay or allow user to dismiss
+    }
+  }
+  // Future: else if (type === 'look') { /* ... */ }
+  // Future: else if (type === 'take') { /* ... */ }
 }
 
 createHearts();
@@ -234,3 +351,6 @@ for (let i = 0; i < 5; i++) {
     fireworks.push(new Firework());
   }, i * 300);
 }
+
+// Initial render of the game
+renderCurrentRoom();

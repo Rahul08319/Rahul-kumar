@@ -267,3 +267,10 @@ canvas#fireworks {
     width: 100%;
   }
 }
+
+/* Styling for Emojis in game display if they are wrapped in spans */
+#gameDisplay span {
+  text-shadow: 0 0 3px var(--neon-yellow), 0 0 5px currentColor; /* A subtle glow */
+  display: inline-block; /* Helps with consistent rendering of shadow */
+  margin-left: 0.2em; /* A little space before the emoji if JS adds one too */
+}
