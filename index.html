@@ -3,48 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Anniversary 🎉</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <title>AI Facebook Post Generator</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <video autoplay muted loop id="bgVideo">
-    <source src="https://www.videvo.net/videvo_files/converted/2017_01/preview/170104_Fireworks_07_1080p.mp465611.webm" type="video/webm">
-    Your browser does not support HTML5 video.
-  </video>
   <div class="overlay"></div>
-
-  <canvas id="fireworks"></canvas>
 
   <div class="content">
     <!-- Input area -->
     <div class="input-container">
-      <input id="nameInput" placeholder="🎉 Couple's Names (e.g., Amit & Neha)" />
-      <input id="msgInput" placeholder="✍️ Personal Message (e.g., Wishing you...)" />
-      <button class="btn update-btn" onclick="updateContent()">
-        <i class="fas fa-sync-alt neon-icon" style="color: var(--neon-purple);"></i> Update Message
-      </button>
+      <input type="text" id="topicInput" placeholder="Enter CS Topic (e.g., Artificial Intelligence)">
+      <button class="btn" id="generateBtn">Generate Post</button>
     </div>
 
     <!-- Display area -->
-    <h1 id="nameDisplay">Amit & Neha's Anniversary! <i class="fas fa-heart" style="color: var(--neon-pink);"></i></h1>
-    <p id="msgDisplay">Wishing you a lifetime of love and laughter together! <i class="fas fa-glass-cheers" style="color: var(--neon-yellow);"></i></p>
-
-    <div class="btn-container">
-      <button class="btn music-control" onclick="toggleMusic()">
-        <i class="fas fa-music neon-icon" style="color: var(--neon-green);"></i> 
-        <span class="music-text">Play Music</span>
-      </button>
-      <a id="whatsappShare" class="btn whatsapp-share" target="_blank">
-        <i class="fab fa-whatsapp neon-icon" style="color: var(--neon-yellow);"></i> Share on WhatsApp
-      </a>
+    <div id="postContainer">
+      <img id="postImage" src="#" alt="Generated Image">
+      <h2 id="postTitle">Generated Title</h2>
+      <p id="postDescription">Generated Description</p>
+      <div id="postTags">Generated Tags: <span></span></div>
     </div>
   </div>
-
-  <audio id="bgMusic" loop>
-    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mp3">
-    Your browser does not support the audio tag.
-  </audio>
 
   <script src="js/script.js"></script>
 </body>
