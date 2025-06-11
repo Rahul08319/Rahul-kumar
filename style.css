@@ -1,0 +1,28 @@
+body {
+    background-color: #1a1a1a; /* Dark background for neon to pop */
+    color: #fff; /* Default text color */
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden; /* Hide scrollbars if game area is larger than viewport */
+}
+
+#gameArea {
+    width: 80vw; /* 80% of viewport width */
+    height: 80vh; /* 80% of viewport height */
+    border: 2px solid #0ff; /* Neon cyan border */
+    box-shadow: 0 0 10px #0ff, 0 0 20px #0ff; /* Neon glow effect for the border */
+    position: relative; /* For positioning emojis within it */
+    background-color: #000; /* Black background for the game area itself */
+}
+
+/* Initial placeholder for neon emoji styling - we'll expand on this */
+.emoji {
+    font-size: 2rem; /* Default size for emojis */
+    position: absolute; /* To allow precise x,y positioning */
+    /* Example of a neon effect - we can refine this per emoji or globally */
+    /* text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #0ff, 0 0 20px #0ff, 0 0 25px #0ff, 0 0 30px #0ff, 0 0 35px #0ff; */
+}
