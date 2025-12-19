@@ -1,0 +1,11 @@
+
+/* App.css */
+/* Reset or minimal styles */
+.app-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
